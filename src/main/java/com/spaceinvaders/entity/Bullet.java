@@ -4,10 +4,9 @@ import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.entity.component.Component;
 
 
-public class Bullet{
+public class Bullet extends GameObject{
 public final int bulletSpeed = 6;
 
-Entity entity;
 Bullet(double x, double y) {
     entity = FXGL.entityBuilder()
             .at(x, y)

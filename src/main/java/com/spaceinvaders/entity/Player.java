@@ -2,13 +2,10 @@ package com.spaceinvaders.entity;
 
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.entity.Entity;
-import javafx.geometry.Point2D;
 
-public class Player implements Movable, Shootable{
+public class Player extends GameObject implements Movable, Shootable{
 
     public final int playerSpeed = 5;
-
-    Entity entity;
 
     public Player(double x, double y){
         entity = FXGL.entityBuilder()
@@ -31,15 +28,6 @@ public class Player implements Movable, Shootable{
         }
     }
 
-//    @Override
-//    public void shoot(){
-//        Point2D position = new Point2D(
-//                entity.getX() + entity.getWidth() / 2,
-//                entity.getY()
-//        );
-//
-//        FXGL.spawn("Bullet", position);
-//    }
 
 @Override
 public Bullet shoot() {
