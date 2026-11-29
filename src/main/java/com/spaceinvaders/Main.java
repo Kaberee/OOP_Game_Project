@@ -4,10 +4,21 @@ import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.spaceinvaders.game.GameManager;
 import com.spaceinvaders.entities.Enemy;
+import com.almasb.fxgl.input.UserAction;
+import com.spaceinvaders.entity.Player;
+import javafx.scene.input.KeyCode;
+import static com.almasb.fxgl.dsl.FXGL.*;
+import java.util.*;
+import com.spaceinvaders.entity.Player;
+import com.spaceinvaders.entity.Bullet;
+import javafx.scene.paint.Color;
 
 public class Main extends GameApplication {
     private GameManager gameManager;
+    private double shootTimer = 0;
+    private final double shootInterval = 1.0;
 
+    Player p;
     @Override 
     protected void initGame(){
         gameManager=new GameManager();
@@ -27,16 +38,58 @@ FXGL.entityBuilder()
           }
 
 gameManager.initializeEnemies();
+
+          p = new Player(375, 500);
+
+          FXGL.getGameScene().setBackgroundColor(Color.BLACK);
 }
+
+    @Override
+    protected void initInput() {
+
+        getInput().addAction(new UserAction("Move Left") {
+            @Override
+            protected void onAction() {
+                p.moveLeft();
+            }
+        }, KeyCode.LEFT);
+
+        getInput().addAction(new UserAction("Move Right") {
+            @Override
+            protected void onAction() {
+                p.moveRight();
+            }
+        }, KeyCode.RIGHT);
+
+    }
+
 @Override
     protected void initSettings(GameSettings settings) { //method to configure the game
         settings.setWidth(800);
         settings.setHeight(600);
         settings.setTitle("Space Invaders");
     }
+    private final List<Bullet> bullets = new ArrayList<>();
 @Override
     protected void onUpdate(double tpf){
         gameManager.moveFormation(tpf);
+
+    shootTimer += tpf;
+
+    if (shootTimer >= shootInterval && p != null) {
+        bullets.add(p.shoot());
+        shootTimer = 0;
+    }
+
+    Iterator<Bullet> iterator = bullets.iterator();
+    while (iterator.hasNext()) {
+        Bullet b = iterator.next();
+        b.moveUp();
+        if (b.isOffScreen()) {
+            b.remove();
+            iterator.remove();
+        }
+    }
     }
 
     public static void main(String[] args) {
