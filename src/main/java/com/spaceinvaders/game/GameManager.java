@@ -2,6 +2,8 @@ package com.spaceinvaders.game;
 import com.spaceinvaders.entities.Enemy;
 import java.util.ArrayList;
 import java.util.List;
+import com.spaceinvaders.entity.Player;
+import com.spaceinvaders.entity.Bullet;
 
 
 public class GameManager{
@@ -17,6 +19,7 @@ private double descentAmount=10; // Amount to descend when changing direction
 public void addEnemy(Enemy enemy){
     enemies.add(enemy);
 }
+public Player addPlayer(double x, double y){return new Player(x, y);}
 public void initializeEnemies(){
     initialEnemyCount=enemies.size();
 }

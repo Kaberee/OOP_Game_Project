@@ -38,8 +38,7 @@ FXGL.entityBuilder()
           }
 
 gameManager.initializeEnemies();
-
-          p = new Player(375, 500);
+          p = gameManager.addPlayer(375, 500);
 
           FXGL.getGameScene().setBackgroundColor(Color.BLACK);
 }
