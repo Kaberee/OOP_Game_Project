@@ -28,8 +28,8 @@ public class Main extends GameApplication {
 int row = i / 4;
 int col = i % 4;
 
-double x = 100 + col * 70;
-double y = 80 + row * 60;
+double x = 262.5 + col * 70;
+double y = 80 + row * 85;
 FXGL.entityBuilder()
     .at(x, y)
     .view(FXGL.texture("monster_" + (i + 1) + ".png", 65, 65))
