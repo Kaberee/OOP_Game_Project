@@ -13,7 +13,7 @@ Entity entity;
 Bullet(double x, double y) {
     entity = FXGL.entityBuilder()
             .at(x, y)
-            .view(FXGL.texture("bullet.png", 5, 14)).buildAndAttach();
+            .viewWithBBox(FXGL.texture("bullet.png", 5, 14)).buildAndAttach();
 }
 public void moveUp(){
     entity.translateY(-bulletSpeed);

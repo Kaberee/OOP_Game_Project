@@ -38,7 +38,7 @@ double x = 270 + col * 110;
 double y = 80 + row * 90;
 Entity entity = FXGL.entityBuilder()
     .at(x, y)
-    .view(FXGL.texture("monster_" + (i + 1) + ".png", 45, 45))
+    .viewWithBBox(FXGL.texture("monster_" + (i + 1) + ".png", 45, 45))
     .with(enemy)
     .buildAndAttach();
   
@@ -88,7 +88,7 @@ gameManager.initializeEnemies();
     private final List<Bullet> bullets = new ArrayList<>();
 @Override
 protected void onUpdate(double tpf) {
-    System.out.println("Player X: " + player.getX());
+    System.out.println("Player X: " + p.getPlayerWidth());
 
     gameManager.moveFormation(tpf);
 

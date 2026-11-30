@@ -7,7 +7,7 @@ import com.spaceinvaders.interfaces.Shootable;
 
 import javafx.geometry.Point2D;
 
-public class Player implements Movable_player, Shootable{
+public class Player extends GameObject implements Movable_player, Shootable{
 
     public final int playerSpeed = 5;
     public final int playerWidth = 60;
@@ -16,10 +16,15 @@ public class Player implements Movable_player, Shootable{
     Entity entity;
 
     public Player(double x, double y){
+        super(20);
         entity = FXGL.entityBuilder()
                 .at(x,y)
-                .view(FXGL.texture("rocket.png",60,94))
+                .viewWithBBox(FXGL.texture("rocket.png",60,94))
                 .buildAndAttach();
+    }
+
+    public int getPlayerWidth() {
+        return playerWidth;
     }
 
     @Override
@@ -35,16 +40,6 @@ public class Player implements Movable_player, Shootable{
             entity.translateX(playerSpeed);
         }
     }
-
-//    @Override
-//    public void shoot(){
-//        Point2D position = new Point2D(
-//                entity.getX() + entity.getWidth() / 2,
-//                entity.getY()
-//        );
-//
-//        FXGL.spawn("Bullet", position);
-//    }
 
 @Override
 public Bullet shoot() {
