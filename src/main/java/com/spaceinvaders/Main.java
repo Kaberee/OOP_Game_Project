@@ -11,6 +11,8 @@ import com.spaceinvaders.entities.Player;
 import com.almasb.fxgl.input.UserAction;
 
 import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
+
 import static com.almasb.fxgl.dsl.FXGL.*;
 import java.util.*;
 
@@ -86,8 +88,17 @@ gameManager.initializeEnemies();
         settings.setTitle("Space Invaders");
     }
     private final List<Bullet> bullets = new ArrayList<>();
+
+    private boolean gameOver = false;
+
+    private double damageCooldown = 0;
+    private final double damageInterval = 1.0;
 @Override
 protected void onUpdate(double tpf) {
+
+    damageCooldown -= tpf;
+
+    if(gameOver) return;
     System.out.println("Player X: " + p.getPlayerWidth());
 
     gameManager.moveFormation(tpf);
@@ -122,6 +133,37 @@ protected void onUpdate(double tpf) {
                     break;
                 }
             }
+        }
+    }
+
+    for (Enemy enemy : new ArrayList<>(gameManager.getEnemies())) {
+        if (collisionManager.checkCollision(p, enemy)) {
+
+            if(damageCooldown <= 0) {
+                p.damageIncurred(1);
+                damageCooldown = damageInterval;
+                javafx.scene.text.Text t1 = new javafx.scene.text.Text("HIT!!");
+
+                if (p.getHealth() > 1) {
+                    t1.setFont(javafx.scene.text.Font.font(36));
+                    t1.setFill(Color.YELLOW);
+                    FXGL.addUINode(t1, 400, 300);
+
+                    FXGL.runOnce(() -> {
+                        FXGL.removeUINode(t1);
+                    }, javafx.util.Duration.seconds(0.5));
+                }
+            }
+            if (!p.alive()) {
+                gameOver = true;
+                p.getEntity().removeFromWorld();
+
+                javafx.scene.text.Text t = new javafx.scene.text.Text("GAME OVER");
+                t.setFont(javafx.scene.text.Font.font(48));
+                t.setFill(javafx.scene.paint.Color.RED);
+                FXGL.addUINode(t, 270, 300);
+            }
+            break;
         }
     }
 }

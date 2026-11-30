@@ -2,33 +2,30 @@ package com.spaceinvaders.game;
 
 import com.spaceinvaders.entities.Bullet;
 import com.spaceinvaders.entities.Enemy;
+import com.spaceinvaders.entities.Player;
+
 
 public class CollisionManager {
     private GameManager gameManager;
     public CollisionManager(GameManager gameManager) {
     this.gameManager = gameManager;
-} 
+}
 
+
+    public boolean collides(double ax, double ay,double aw, double ah, double bx, double by
+    ,double bw, double bh){
+    return ax + aw > bx && ax < bx + bw && ay < by + bh && ay + ah > by;
+    }
     public boolean checkCollision(Bullet bullet, Enemy enemy) {
         System.out.println(
     "Bullet: (" + bullet.getBulletX() + ", " + bullet.getBulletY() +
     ") Enemy: (" + enemy.getEntity().getX() + ", " + enemy.getEntity().getY() + ")"
 );
 
-        double br_edge = bullet.getBulletX() + bullet.getWidth();
-        double bl_edge = bullet.getBulletX();
-        double er_edge = enemy.getEntity().getX() + enemy.getEntity().getWidth();
-        double el_edge = enemy.getEntity().getX();
+    var ee = enemy.getEntity();
 
-double bt_edge = bullet.getBulletY();
-double bb_edge = bullet.getBulletY() + bullet.getHeight();
-double et_edge = enemy.getEntity().getY();
-double eb_edge = enemy.getEntity().getY() + enemy.getEntity().getHeight();
-
-
-
-    if (br_edge > el_edge && bl_edge < er_edge &&
-        bt_edge < eb_edge && bb_edge > et_edge) {
+    if (collides(bullet.getBulletX(), bullet.getBulletY(), bullet.getWidth(), bullet.getHeight(),
+            ee.getX(), ee.getY(), ee.getWidth(), ee.getHeight())) {
 
         enemy.damageIncurred(1);
         System.out.println("HIT! Enemy health: " + enemy.getHealth());
@@ -44,6 +41,20 @@ double eb_edge = enemy.getEntity().getY() + enemy.getEntity().getHeight();
 
     return false;
 }
+
+public boolean checkCollision(Player player, Enemy enemy){
+        var pe = player.getEntity();
+        var ee = enemy.getEntity();
+
+        if(collides(pe.getX(), pe.getY(), pe.getWidth(), pe.getHeight(),
+                ee.getX(), ee.getY(), ee.getWidth(), ee.getHeight())){
+            System.out.println("HIT! Player health: " + player.getHealth());
+
+            return true;
+        }
+    return false;
+}
+
     }
 
     

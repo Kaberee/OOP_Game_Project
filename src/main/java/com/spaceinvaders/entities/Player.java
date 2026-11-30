@@ -4,8 +4,7 @@ import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.entity.Entity;
 import com.spaceinvaders.interfaces.Movable_player;
 import com.spaceinvaders.interfaces.Shootable;
-
-import javafx.geometry.Point2D;
+import com.almasb.fxgl.entity.component.*;
 
 public class Player extends GameObject implements Movable_player, Shootable{
 
@@ -16,10 +15,11 @@ public class Player extends GameObject implements Movable_player, Shootable{
     Entity entity;
 
     public Player(double x, double y){
-        super(20);
+        super(3);
         entity = FXGL.entityBuilder()
                 .at(x,y)
                 .viewWithBBox(FXGL.texture("rocket.png",60,94))
+                .with(this)
                 .buildAndAttach();
     }
 
