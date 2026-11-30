@@ -7,11 +7,13 @@ import com.almasb.fxgl.entity.component.Component;
 public class Bullet{
 public final int bulletSpeed = 6;
 
+
+
 Entity entity;
 Bullet(double x, double y) {
     entity = FXGL.entityBuilder()
             .at(x, y)
-            .view(FXGL.texture("bullet.png", 10, 28)).buildAndAttach();
+            .view(FXGL.texture("bullet.png", 5, 14)).buildAndAttach();
 }
 public void moveUp(){
     entity.translateY(-bulletSpeed);

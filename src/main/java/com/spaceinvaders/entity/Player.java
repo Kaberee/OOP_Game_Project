@@ -7,6 +7,8 @@ import javafx.geometry.Point2D;
 public class Player implements Movable, Shootable{
 
     public final int playerSpeed = 5;
+    public final int playerWidth = 60;
+    public final int bulletWidth = 4;
 
     Entity entity;
 
@@ -26,7 +28,7 @@ public class Player implements Movable, Shootable{
 
     @Override
     public void moveRight(){
-        if(entity.getX() + entity.getWidth() < FXGL.getAppWidth()){
+        if(entity.getX() + playerWidth < 800){
             entity.translateX(playerSpeed);
         }
     }
@@ -44,11 +46,9 @@ public class Player implements Movable, Shootable{
 @Override
 public Bullet shoot() {
 
-        Bullet b = new Bullet(0, 0);
-
   return new Bullet(
-            entity.getX() + entity.getWidth() / 2 - b.getWidth() / 2 + 25,
-            entity.getY() - b.getHeight()
+            entity.getX() + (playerWidth/ 2 - 5),
+            entity.getY() - 5
     );
 }
 }
