@@ -1,5 +1,6 @@
 package com.spaceinvaders;
 import com.almasb.fxgl.dsl.FXGL;
+import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.spaceinvaders.game.GameManager;
@@ -12,6 +13,7 @@ import java.util.*;
 import com.spaceinvaders.entity.Player;
 import com.spaceinvaders.entity.Bullet;
 import javafx.scene.paint.Color;
+
 
 public class Main extends GameApplication {
     private GameManager gameManager;
@@ -28,19 +30,29 @@ public class Main extends GameApplication {
 int row = i / 4;
 int col = i % 4;
 
-double x = 262.5 + col * 70;
-double y = 80 + row * 85;
-FXGL.entityBuilder()
+double x = 270 + col * 110;
+double y = 80 + row * 90;
+Entity entity = FXGL.entityBuilder()
     .at(x, y)
     .view(FXGL.texture("monster_" + (i + 1) + ".png", 65, 65))
     .with(enemy)
     .buildAndAttach();
+
+enemy.setFormation();
+
           }
+        
+          var bgTexture = FXGL.texture("bg2.jpg", FXGL.getAppWidth(), FXGL.getAppHeight());
+
+FXGL.entityBuilder()
+        .view(bgTexture)
+        .zIndex(-100)
+        .buildAndAttach();
+
 
 gameManager.initializeEnemies();
           p = gameManager.addPlayer(375, 500);
 
-          FXGL.getGameScene().setBackgroundColor(Color.BLACK);
 }
 
     @Override

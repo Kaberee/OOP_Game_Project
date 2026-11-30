@@ -7,6 +7,7 @@ import com.spaceinvaders.entity.Bullet;
 
 
 public class GameManager{
+  
 
 private List<Enemy> enemies=new ArrayList<>(); //number of enemies at all time is dynamic
 private double initialSpeed=50;
@@ -14,6 +15,9 @@ private double increaseSpeed=2;
 private int direction=1;  //1 for right, -1 for left
 private int initialEnemyCount;
 private double screenWidth=800; // Assuming a screen width of 800 pixels
+private double initialDescentAmount=20;
+private double initiallyDescended=0;
+private boolean descentComplete=false;
 private double descentAmount=10; // Amount to descend when changing direction
 
 public void addEnemy(Enemy enemy){
@@ -27,6 +31,10 @@ private double getSpeed(){
     return initialSpeed+(initialEnemyCount-enemies.size())*increaseSpeed;
 }
 public void moveFormation(double tpf) {
+    if(!descentComplete){
+        performInitialDescent(tpf);
+        return;
+    }
     if (enemies.isEmpty()) {
     return;
 }
@@ -36,7 +44,9 @@ public void moveFormation(double tpf) {
 
     for (Enemy enemy : enemies) {
         enemy.move(dx, 0);
+        enemy.updateRandomMovement(tpf);
     }
+    
 }
 private double getLeftBoundary(){
      double left = Double.MAX_VALUE;
@@ -70,6 +80,16 @@ direction=-1;
 moveDown();
 }
 }
-
+public void performInitialDescent(double tpf){
+    double speed=100;
+    double dy=speed*tpf;
+    for(Enemy enemy:enemies){
+        enemy.move(0,dy);
+    }
+    initiallyDescended+=dy;
+    if(initiallyDescended>=initialDescentAmount){
+        descentComplete=true;
+    }
+}
 
 }
