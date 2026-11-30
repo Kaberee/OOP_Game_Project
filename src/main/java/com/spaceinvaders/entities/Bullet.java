@@ -34,4 +34,10 @@ public void moveUp(){
     public void remove() {
         entity.removeFromWorld();
     }
+    public double getBulletX(){
+        return entity.getX();
+    }
+     public double getBulletY(){
+        return entity.getY();
+    }
 }

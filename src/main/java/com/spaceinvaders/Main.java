@@ -4,6 +4,7 @@ import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.spaceinvaders.game.GameManager;
+import com.spaceinvaders.game.CollisionManager;
 import com.spaceinvaders.entities.Bullet;
 import com.spaceinvaders.entities.Enemy;
 import com.spaceinvaders.entities.Player;
@@ -20,11 +21,13 @@ public class Main extends GameApplication {
     private GameManager gameManager;
     private double shootTimer = 0;
     private final double shootInterval = 1.0;
+    private CollisionManager collisionManager;
 
     Player p;
     @Override 
     protected void initGame(){
         gameManager=new GameManager();
+        collisionManager = new CollisionManager(gameManager);
           for(int i=0; i<8; i++){
             Enemy enemy=new Enemy(2); 
             gameManager.addEnemy(enemy); // Each enemy has 2 health points
@@ -35,9 +38,10 @@ double x = 270 + col * 110;
 double y = 80 + row * 90;
 Entity entity = FXGL.entityBuilder()
     .at(x, y)
-    .view(FXGL.texture("monster_" + (i + 1) + ".png", 65, 65))
+    .view(FXGL.texture("monster_" + (i + 1) + ".png", 45, 45))
     .with(enemy)
     .buildAndAttach();
+  
 
 enemy.setFormation();
 
@@ -83,8 +87,10 @@ gameManager.initializeEnemies();
     }
     private final List<Bullet> bullets = new ArrayList<>();
 @Override
-    protected void onUpdate(double tpf){
-        gameManager.moveFormation(tpf);
+protected void onUpdate(double tpf) {
+    System.out.println("Player X: " + player.getX());
+
+    gameManager.moveFormation(tpf);
 
     shootTimer += tpf;
 
@@ -94,15 +100,31 @@ gameManager.initializeEnemies();
     }
 
     Iterator<Bullet> iterator = bullets.iterator();
+
     while (iterator.hasNext()) {
+
         Bullet b = iterator.next();
         b.moveUp();
+
         if (b.isOffScreen()) {
             b.remove();
             iterator.remove();
         }
+
+        else {
+            boolean collided = false;
+
+            for (Enemy enemy : new ArrayList<>(gameManager.getEnemies())) {
+
+                if (collisionManager.checkCollision(b, enemy)) {
+                    iterator.remove();
+                    collided = true;
+                    break;
+                }
+            }
+        }
     }
-    }
+}
 
     public static void main(String[] args) {
         launch(args);

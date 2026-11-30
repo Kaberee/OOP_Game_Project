@@ -1,77 +1,112 @@
+
 package com.spaceinvaders.game;
-import com.spaceinvaders.entities.Bullet;
+
 import com.spaceinvaders.entities.Enemy;
 import com.spaceinvaders.entities.Player;
 
 import java.util.ArrayList;
 import java.util.List;
 
+public class GameManager {
 
-public class GameManager{
+    private List<Enemy> enemies = new ArrayList<>();
 
-private List<Enemy> enemies=new ArrayList<>(); //number of enemies at all time is dynamic
-private double initialSpeed=50;
-private double increaseSpeed=2;
-private int direction=1;  //1 for right, -1 for left
-private int initialEnemyCount;
-private double screenWidth=800; // Assuming a screen width of 800 pixels
-private double descentAmount=10; // Amount to descend when changing direction
+    private double initialSpeed = 50;
+    private double increaseSpeed = 10;
+    private int direction = 1;
+    private int initialEnemyCount;
+    private double screenWidth = 800;
+    private double descentAmount = 20;
 
-public void addEnemy(Enemy enemy){
-    enemies.add(enemy);
-}
-public Player addPlayer(double x, double y){return new Player(x, y);}
-public void initializeEnemies(){
-    initialEnemyCount=enemies.size();
-}
-private double getSpeed(){
-    return initialSpeed+(initialEnemyCount-enemies.size())*increaseSpeed;
-}
-public void moveFormation(double tpf) {
-    if (enemies.isEmpty()) {
-    return;
-}
-    checkBoundaries();
-
-    double dx = getSpeed() * direction * tpf;
-
-    for (Enemy enemy : enemies) {
-        enemy.move(dx, 0);
-        enemy.updateRandomMovement(tpf);
+    public void addEnemy(Enemy enemy) {
+        enemies.add(enemy);
     }
-}
-private double getLeftBoundary(){
-     double left = Double.MAX_VALUE;
-     for(Enemy enemy:enemies){
-        left=Math.min(left,enemy.getEntity().getX());
-     }
-     return left;
-}
-private double getRightBoundary(){
-    double right=Double.NEGATIVE_INFINITY;
-    for(Enemy enemy:enemies){
-        right=Math.max(right, enemy.getEntity().getX()
-                + enemy.getEntity().getWidth());
+
+    public Player addPlayer(double x, double y) {
+        return new Player(x, y);
     }
-    return right;
-}
-private void moveDown(){
 
-    for (Enemy enemy : enemies) {
-        enemy.move(0, descentAmount);
+    public void initializeEnemies() {
+        initialEnemyCount = enemies.size();
     }
-}
-//checking boundaries and changing formation direction
-private void checkBoundaries(){
-if(getLeftBoundary()<=0 && direction==-1){
-direction=1;
-moveDown();
-}
-else if(getRightBoundary()>=screenWidth && direction==1){
-direction=-1;
-moveDown();
-}
-}
 
+    private double getSpeed() {
+        return initialSpeed
+                + (initialEnemyCount - enemies.size()) * increaseSpeed;
+    }
 
+    public void moveFormation(double tpf) {
+
+        if (enemies.isEmpty()) {
+            return;
+        }
+
+        // Individual random movements updated
+        for (Enemy enemy : enemies) {
+            enemy.updateRandomMovement(tpf);
+        }
+
+        // Calculate movement
+        double dx = getSpeed() * direction * tpf;
+
+        // Check whether the movement crosses a boundary
+        checkBoundaries(dx);
+
+        // Recalculate because direction may have changed
+        dx = getSpeed() * direction * tpf;
+
+        // Move the entire formation
+        for (Enemy enemy : enemies) {
+            enemy.move(dx, 0);
+        }
+    }
+
+    private double getLeftBoundary() {
+        double left = Double.MAX_VALUE;
+
+        for (Enemy enemy : enemies) {
+            left = Math.min(left, enemy.getEntity().getX());
+        }
+
+        return left;
+    }
+
+    private double getRightBoundary() {
+        double right = Double.NEGATIVE_INFINITY;
+
+        for (Enemy enemy : enemies) {
+            right = Math.max(
+                    right,
+                    enemy.getEntity().getX()
+                            + enemy.getEntity().getWidth()
+            );
+        }
+
+        return right;
+    }
+
+    private void moveDown() {
+        for (Enemy enemy : enemies) {
+            enemy.move(0, descentAmount);
+        }
+    }
+
+    private void checkBoundaries(double dx) {
+
+        if (getLeftBoundary() + dx <= 0 && direction == -1) {
+            direction = 1;
+            moveDown();
+        }
+        else if (getRightBoundary() + dx >= screenWidth-40
+                && direction == 1) {
+            direction = -1;
+            moveDown();
+        }
+    }
+    public void removeEnemy(Enemy enemy){
+enemies.remove(enemy);
+    }
+    public List<Enemy> getEnemies() {
+    return enemies;
+}
 }
