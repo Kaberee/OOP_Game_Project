@@ -4,15 +4,16 @@ import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.spaceinvaders.game.GameManager;
+import com.spaceinvaders.entities.Bullet;
 import com.spaceinvaders.entities.Enemy;
+import com.spaceinvaders.entities.Player;
 import com.almasb.fxgl.input.UserAction;
-import com.spaceinvaders.entity.Player;
+
 import javafx.scene.input.KeyCode;
 import static com.almasb.fxgl.dsl.FXGL.*;
 import java.util.*;
-import com.spaceinvaders.entity.Player;
-import com.spaceinvaders.entity.Bullet;
-import javafx.scene.paint.Color;
+
+
 
 
 public class Main extends GameApplication {

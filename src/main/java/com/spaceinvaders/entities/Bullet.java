@@ -1,4 +1,4 @@
-package com.spaceinvaders.entity;
+package com.spaceinvaders.entities;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.entity.component.Component;

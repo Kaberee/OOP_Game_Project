@@ -1,10 +1,13 @@
-package com.spaceinvaders.entity;
+package com.spaceinvaders.entities;
 
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.entity.Entity;
+import com.spaceinvaders.interfaces.Movable_player;
+import com.spaceinvaders.interfaces.Shootable;
+
 import javafx.geometry.Point2D;
 
-public class Player implements Movable, Shootable{
+public class Player implements Movable_player, Shootable{
 
     public final int playerSpeed = 5;
     public final int playerWidth = 60;

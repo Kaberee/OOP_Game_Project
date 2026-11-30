@@ -1,9 +1,10 @@
 package com.spaceinvaders.game;
+import com.spaceinvaders.entities.Bullet;
 import com.spaceinvaders.entities.Enemy;
+import com.spaceinvaders.entities.Player;
+
 import java.util.ArrayList;
 import java.util.List;
-import com.spaceinvaders.entity.Player;
-import com.spaceinvaders.entity.Bullet;
 
 
 public class GameManager{
@@ -36,6 +37,7 @@ public void moveFormation(double tpf) {
 
     for (Enemy enemy : enemies) {
         enemy.move(dx, 0);
+        enemy.updateRandomMovement(tpf);
     }
 }
 private double getLeftBoundary(){

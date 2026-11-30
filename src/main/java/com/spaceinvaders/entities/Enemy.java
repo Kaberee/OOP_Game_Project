@@ -30,8 +30,8 @@ public void updateRandomMovement(double tpf) {
     if (movementTimer >= movementTime) {
 
         if (!randomMove) {
-            targetOffsetX = random.nextDouble() * 20 - 10;
-            targetOffsetY = random.nextDouble() * 20 - 10;
+            targetOffsetX = random.nextDouble() * 45 - 10;
+            targetOffsetY = random.nextDouble() * 45 - 10;
             randomMove = true;
         } else {
             targetOffsetX = 0;
