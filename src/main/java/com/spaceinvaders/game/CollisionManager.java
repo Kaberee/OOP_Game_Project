@@ -17,10 +17,7 @@ public class CollisionManager {
     return ax + aw > bx && ax < bx + bw && ay < by + bh && ay + ah > by;
     }
     public boolean checkCollision(Bullet bullet, Enemy enemy) {
-        System.out.println(
-    "Bullet: (" + bullet.getBulletX() + ", " + bullet.getBulletY() +
-    ") Enemy: (" + enemy.getEntity().getX() + ", " + enemy.getEntity().getY() + ")"
-);
+ 
 
     var ee = enemy.getEntity();
 
@@ -28,7 +25,6 @@ public class CollisionManager {
             ee.getX(), ee.getY(), ee.getWidth(), ee.getHeight())) {
 
         enemy.damageIncurred(1);
-        System.out.println("HIT! Enemy health: " + enemy.getHealth());
         bullet.remove();
 
         if (!enemy.alive()) {
