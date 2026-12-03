@@ -2,11 +2,15 @@ package com.spaceinvaders.game;
 
 import com.spaceinvaders.entities.Enemy;
 import com.spaceinvaders.entities.Player;
+import com.spaceinvaders.entities.Bullet;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class GameManager {
+
+
 
     private List<Enemy> enemies = new ArrayList<>();
 
@@ -19,6 +23,7 @@ public class GameManager {
     private int playerScore;
     private int totalEnemyHealth;
     private int initialTotalEnemyHealth;
+
 
     public void addEnemy(Enemy enemy) {
         enemies.add(enemy);

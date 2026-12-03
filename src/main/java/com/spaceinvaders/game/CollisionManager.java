@@ -1,8 +1,11 @@
 package com.spaceinvaders.game;
 
+import com.almasb.fxgl.dsl.FXGL;
 import com.spaceinvaders.entities.Bullet;
 import com.spaceinvaders.entities.Enemy;
 import com.spaceinvaders.entities.Player;
+import java.util.*;
+
 
 
 public class CollisionManager {
@@ -27,10 +30,10 @@ public class CollisionManager {
             gameManager.registerEnemyHit();
             bullet.remove();
 
-            if (!enemy.alive()) {
-                gameManager.removeEnemy(enemy);
-                enemy.getEntity().removeFromWorld();
-            }
+        if (!enemy.alive()) {
+            gameManager.removeEnemy(enemy);
+            enemy.getEntity().removeFromWorld();
+        }
 
             return true;
         }
@@ -48,8 +51,34 @@ public boolean checkCollision(Player player, Enemy enemy){
 
             return true;
         }
+    FXGL.getDialogService().showMessageBox("Game Over!", () -> FXGL.getGameController().exit());
     return false;
 }
+
+    public boolean checkCollision(Bullet bullet, Player player) {
+
+        var be = bullet.getEntity();
+        var pe = player.getEntity();
+
+        if (collides(
+                be.getX(), be.getY(), be.getWidth(), be.getHeight(),
+                pe.getX(), pe.getY(), pe.getWidth(), pe.getHeight())) {
+            System.out.println("HIT! Player health: " + player.getHealth());
+
+            player.damageIncurred(1);
+            bullet.remove();
+
+            return true;
+        }
+
+        if (player.getHealth() <= 0) { // or !player.alive()
+            System.out.println("GAME OVER!");
+            player.getEntity().removeFromWorld();
+            FXGL.getDialogService().showMessageBox("Game Over!", () -> FXGL.getGameController().exit());
+        }
+
+        return false;
+    }
 
     }
 

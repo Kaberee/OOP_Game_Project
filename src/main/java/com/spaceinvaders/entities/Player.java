@@ -15,7 +15,7 @@ public class Player extends GameObject implements Movable_player, Shootable{
     Entity entity;
 
     public Player(double x, double y){
-        super(3);
+        super(8);
         entity = FXGL.entityBuilder()
                 .at(x,y)
                 .viewWithBBox(FXGL.texture("rocket.png",60,94))
