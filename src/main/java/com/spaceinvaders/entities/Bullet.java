@@ -10,7 +10,7 @@ public final int bulletSpeed = 6;
 
 
 Entity entity;
-Bullet(double x, double y) {
+public Bullet(double x, double y) {
     entity = FXGL.entityBuilder()
             .at(x, y)
             .viewWithBBox(FXGL.texture("bullet.png", 5, 14)).buildAndAttach();

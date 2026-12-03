@@ -18,25 +18,25 @@ public class CollisionManager {
     }
     public boolean checkCollision(Bullet bullet, Enemy enemy) {
  
+        var ee = enemy.getEntity();
 
-    var ee = enemy.getEntity();
+        if (collides(bullet.getBulletX(), bullet.getBulletY(), bullet.getWidth(), bullet.getHeight(),
+                ee.getX(), ee.getY(), ee.getWidth(), ee.getHeight())) {
 
-    if (collides(bullet.getBulletX(), bullet.getBulletY(), bullet.getWidth(), bullet.getHeight(),
-            ee.getX(), ee.getY(), ee.getWidth(), ee.getHeight())) {
+            enemy.damageIncurred(1);
+            gameManager.registerEnemyHit();
+            bullet.remove();
 
-        enemy.damageIncurred(1);
-        bullet.remove();
+            if (!enemy.alive()) {
+                gameManager.removeEnemy(enemy);
+                enemy.getEntity().removeFromWorld();
+            }
 
-        if (!enemy.alive()) {
-            gameManager.removeEnemy(enemy);
-            enemy.getEntity().removeFromWorld();
+            return true;
         }
 
-        return true;
+        return false;
     }
-
-    return false;
-}
 
 public boolean checkCollision(Player player, Enemy enemy){
         var pe = player.getEntity();
