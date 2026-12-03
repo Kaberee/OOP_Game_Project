@@ -1,4 +1,3 @@
-
 package com.spaceinvaders.game;
 
 import com.spaceinvaders.entities.Enemy;
@@ -21,6 +20,9 @@ public class GameManager {
     private int initialEnemyCount;
     private double screenWidth = 800;
     private double descentAmount = 20;
+    private int playerScore;
+    private int totalEnemyHealth;
+    private int initialTotalEnemyHealth;
 
 
     public void addEnemy(Enemy enemy) {
@@ -33,6 +35,13 @@ public class GameManager {
 
     public void initializeEnemies() {
         initialEnemyCount = enemies.size();
+        initialTotalEnemyHealth = 0;
+
+        for (Enemy enemy : enemies) {
+            initialTotalEnemyHealth += enemy.getInHealth();
+        }
+
+        totalEnemyHealth = initialTotalEnemyHealth;
     }
 
     private double getSpeed() {
@@ -110,6 +119,23 @@ public class GameManager {
     }
     public void removeEnemy(Enemy enemy){
 enemies.remove(enemy);
+    }
+
+    public int getTotalEnemyHealth(){
+        return totalEnemyHealth;
+    }
+    public int getInitialTotalEnemyHealth(){
+        return initialTotalEnemyHealth;
+    }
+    public int getScore() {
+        return playerScore;
+    }
+    public void registerEnemyHit(){
+        totalEnemyHealth--;
+        playerScore+=5;
+        if(totalEnemyHealth<0){
+            totalEnemyHealth=0;
+        }
     }
     public List<Enemy> getEnemies() {
     return enemies;
