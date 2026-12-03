@@ -9,6 +9,7 @@ import com.spaceinvaders.game.CollisionManager;
 import com.spaceinvaders.entities.Bullet;
 import com.spaceinvaders.entities.Enemy;
 import com.spaceinvaders.entities.Player;
+import com.spaceinvaders.entities.Bullet;
 import com.almasb.fxgl.input.UserAction;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
@@ -35,6 +36,15 @@ public class Main extends GameApplication {
     private boolean gameStarted = false;
     private javafx.scene.image.ImageView startBackground;
     private Button playButton;
+
+    private final Random random = new Random();
+    private final List<Bullet> enemyBullets = new ArrayList<>();
+    private double enemyShootTimer = 0;
+    private double nextShotDelay = randomDelay();
+
+    private double randomDelay() {
+        return 1.4 + random.nextDouble() * 2.0;
+    }
 
 
     @Override
@@ -209,7 +219,7 @@ public class Main extends GameApplication {
 
             Bullet b = iterator.next();
 
-            b.moveUp();
+            b.moveUp(tpf);
 
 
             if (b.isOffScreen()) {
@@ -236,6 +246,40 @@ public class Main extends GameApplication {
             }
 
         }
+
+
+            enemyShootTimer += tpf;
+            if (enemyShootTimer >= nextShotDelay) {
+                enemyShootTimer = 0;
+
+                nextShotDelay = randomDelay();
+
+                var alive = gameManager.getEnemies().stream()
+                        .filter(Enemy::alive).toList();
+                if (!alive.isEmpty()  && enemyBullets.size() < 4) {
+                    Enemy shooter = alive.get(random.nextInt(alive.size()));
+                    Entity e = shooter.getEntity();
+                    enemyBullets.add(new Bullet(
+                            e.getX() + e.getWidth() / 2,
+                            e.getY() + e.getHeight(),
+                            true));
+                }
+            }
+
+            // move, hit-check, cleanup
+            Iterator<Bullet> enemyIterator = enemyBullets.iterator();
+            while (enemyIterator.hasNext()) {
+                Bullet b = enemyIterator.next();
+                b.moveDown(tpf);
+
+                if(collisionManager.checkCollision(b, p)){
+                    enemyIterator.remove();
+                }
+                else if(b.isOffScreen()){
+                    b.remove();
+                    enemyIterator.remove();
+                }
+            }
 
     }
 

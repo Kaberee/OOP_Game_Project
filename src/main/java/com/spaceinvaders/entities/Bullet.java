@@ -5,19 +5,35 @@ import com.almasb.fxgl.entity.component.Component;
 
 
 public class Bullet{
-public final int bulletSpeed = 6;
-
-
-
+public final int bulletSpeedPlayer = 300;
+public final int bulletSpeedEnemy = 200;
+private boolean fromEnemy = false;
 Entity entity;
-Bullet(double x, double y) {
+public Bullet(double x, double y) {
     entity = FXGL.entityBuilder()
             .at(x, y)
             .viewWithBBox(FXGL.texture("bullet.png", 5, 14)).buildAndAttach();
 }
-public void moveUp(){
-    entity.translateY(-bulletSpeed);
+
+public Bullet(double x, double y, boolean fromEnemy){
+        this.fromEnemy = true;
+
+        entity = FXGL.entityBuilder()
+            .at(x, y)
+            .viewWithBBox(FXGL.texture("bullet_enemy.png", 4, 7)).buildAndAttach();
 }
+public void moveUp(double tpf){
+    entity.translateY(-bulletSpeedPlayer * tpf);
+}
+
+public void moveDown(double tpf){
+    entity.translateX(-bulletSpeedEnemy * tpf * 0.01);
+    entity.translateY(bulletSpeedEnemy * tpf);}
+
+    public void move(double tpf){
+    if(fromEnemy) moveDown(tpf);
+    else moveUp(tpf);
+    }
 
     public double getWidth() {
         return entity.getWidth();
@@ -28,8 +44,12 @@ public void moveUp(){
     }
 
     public boolean isOffScreen() {
-        return entity.getY() + entity.getHeight() < 0;
+
+    if(!fromEnemy) return entity.getY() + entity.getHeight() < 0;
+    else return entity.getY() > FXGL.getAppHeight();
     }
+
+    public boolean isFromEnemy(){ return fromEnemy; }
 
     public void remove() {
         entity.removeFromWorld();
@@ -40,4 +60,6 @@ public void moveUp(){
      public double getBulletY(){
         return entity.getY();
     }
+
+    public Entity getEntity() { return entity;}
 }
