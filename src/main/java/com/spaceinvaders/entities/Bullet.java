@@ -27,7 +27,7 @@ public void moveUp(double tpf){
 }
 
 public void moveDown(double tpf){
-    entity.translateX(-bulletSpeedEnemy * tpf * 0.01);
+    entity.translateX(bulletSpeedEnemy * tpf * 0.1);
     entity.translateY(bulletSpeedEnemy * tpf);}
 
     public void move(double tpf){
