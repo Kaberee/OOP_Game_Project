@@ -52,8 +52,6 @@ public class CollisionManager {
         if (collides(pe.getX(), pe.getY(), pe.getWidth(), pe.getHeight(),
                 ee.getX(), ee.getY(), ee.getWidth(), ee.getHeight())) {
 
-            System.out.println("HIT! Player health: " + player.getHealth());
-
             return true;
         }
 
@@ -71,8 +69,6 @@ public class CollisionManager {
 
             player.damageIncurred(1);
             bullet.remove();
-
-            System.out.println("HIT! Player health: " + player.getHealth());
 
             return true;
         }
