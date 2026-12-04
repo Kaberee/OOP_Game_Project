@@ -20,7 +20,7 @@ public Bullet(double x, double y, boolean fromEnemy){
 
         entity = FXGL.entityBuilder()
             .at(x, y)
-            .viewWithBBox(FXGL.texture("bullet_enemy.png", 4, 7)).buildAndAttach();
+            .viewWithBBox(FXGL.texture("bullet_enemy.png", 30, 30)).buildAndAttach();
 }
 public void moveUp(double tpf){
     entity.translateY(-bulletSpeedPlayer * tpf);

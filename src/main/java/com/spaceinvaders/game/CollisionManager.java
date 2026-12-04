@@ -74,13 +74,6 @@ public class CollisionManager {
 
             System.out.println("HIT! Player health: " + player.getHealth());
 
-            if (player.getHealth() <= 0) {
-                System.out.println("GAME OVER!");
-                player.getEntity().removeFromWorld();
-                FXGL.getDialogService().showMessageBox(
-                        "Game Over!", () -> FXGL.getGameController().exit());
-            }
-
             return true;
         }
 

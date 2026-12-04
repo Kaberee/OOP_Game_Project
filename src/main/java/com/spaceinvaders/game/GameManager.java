@@ -55,21 +55,18 @@ public class GameManager {
             return;
         }
 
-        // Individual random movements updated
+
         for (Enemy enemy : enemies) {
             enemy.updateRandomMovement(tpf);
         }
 
-        // Calculate movement
         double dx = getSpeed() * direction * tpf;
 
-        // Check whether the movement crosses a boundary
         checkBoundaries(dx);
 
-        // Recalculate because direction may have changed
         dx = getSpeed() * direction * tpf;
 
-        // Move the entire formation
+   
         for (Enemy enemy : enemies) {
             enemy.move(dx, 0);
         }
