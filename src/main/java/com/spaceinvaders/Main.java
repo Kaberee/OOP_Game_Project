@@ -55,7 +55,6 @@ public class Main extends GameApplication {
     private double enemyShootTimer = 0;
     private double nextShotDelay = randomDelay();
 
-
     private Rectangle endOverlay;
     private Rectangle endPanel;
 
@@ -63,6 +62,9 @@ public class Main extends GameApplication {
     private Text endSubtitle;
     private Text scoreLabel;
     private Text finalScoreText;
+    private Text highScoreText;
+
+    private int highScore = 0;
 
     private Button backToStartButton;
 
@@ -86,8 +88,8 @@ public class Main extends GameApplication {
         showStartScreen();
     }
 
-
     private void showStartScreen() {
+
         soundManager.stopMusic();
         soundManager.playStartingScreenSound();
 
@@ -117,11 +119,13 @@ public class Main extends GameApplication {
         playButton.setLayoutX(270);
         playButton.setLayoutY(335);
 
-        playButton.setOnAction(event -> {soundManager.playStartButton(); startGame();});
+        playButton.setOnAction(event -> {
+            soundManager.playStartButton();
+            startGame();
+        });
 
         FXGL.getGameScene().addUINode(playButton);
     }
-
 
     private void startGame() {
 
@@ -153,8 +157,6 @@ public class Main extends GameApplication {
         gameManager = new GameManager();
         collisionManager = new CollisionManager(gameManager, soundManager);
 
-
-
         for (int i = 0; i < 8; i++) {
 
             Enemy enemy = new Enemy(2);
@@ -181,7 +183,6 @@ public class Main extends GameApplication {
             enemy.setFormation();
         }
 
-  
         var bgTexture = FXGL.texture(
                 "bg2.jpg",
                 FXGL.getAppWidth(),
@@ -195,15 +196,10 @@ public class Main extends GameApplication {
 
         gameManager.initializeEnemies();
 
-
         p = gameManager.addPlayer(375, 500);
-
-
 
         gameUI = new GameUI();
         gameUI.initializeUI();
-
-
 
         gameUI.updatePlayerHealth(
                 p.getHealth(),
@@ -215,7 +211,6 @@ public class Main extends GameApplication {
                 gameManager.getInitialTotalEnemyHealth()
         );
     }
-
 
     @Override
     protected void initInput() {
@@ -245,7 +240,6 @@ public class Main extends GameApplication {
         }, KeyCode.RIGHT);
     }
 
-  
     @Override
     protected void onUpdate(double tpf) {
 
@@ -256,8 +250,6 @@ public class Main extends GameApplication {
 
         gameManager.moveFormation(tpf);
 
-   
-
         shootTimer += tpf;
 
         if (shootTimer >= shootInterval) {
@@ -266,7 +258,6 @@ public class Main extends GameApplication {
 
             shootTimer = 0;
         }
-
 
         Iterator<Bullet> iterator = bullets.iterator();
 
@@ -296,8 +287,6 @@ public class Main extends GameApplication {
             }
         }
 
-
-
         gameUI.updateScore(gameManager.getScore());
 
         gameUI.updateEnemyHealth(
@@ -305,15 +294,11 @@ public class Main extends GameApplication {
                 gameManager.getInitialTotalEnemyHealth()
         );
 
-
-
         if (gameManager.getEnemies().isEmpty()) {
 
             showEndScreen(true);
             return;
         }
-
-  
 
         enemyShootTimer += tpf;
 
@@ -344,7 +329,6 @@ public class Main extends GameApplication {
             }
         }
 
-
         Iterator<Bullet> enemyIterator = enemyBullets.iterator();
 
         while (enemyIterator.hasNext()) {
@@ -371,15 +355,12 @@ public class Main extends GameApplication {
             }
         }
 
-
-
         gameUI.updatePlayerHealth(
                 p.getHealth(),
                 p.getInHealth()
         );
     }
 
-  
     private void centerText(Text text, double centerX) {
 
         text.applyCss();
@@ -410,7 +391,6 @@ public class Main extends GameApplication {
         button.setFocusTraversable(false);
     }
 
-
     private void showEndScreen(boolean won) {
 
         if (gameEnded) {
@@ -420,12 +400,15 @@ public class Main extends GameApplication {
         gameEnded = true;
         gameStarted = false;
 
+        int currentScore = gameManager.getScore();
 
+        if (currentScore > highScore) {
+            highScore = currentScore;
+        }
 
         if (gameUI != null) {
             gameUI.removeUI();
         }
-
 
         for (Bullet bullet : bullets) {
             bullet.remove();
@@ -438,7 +421,6 @@ public class Main extends GameApplication {
         bullets.clear();
         enemyBullets.clear();
 
-
         endOverlay = new Rectangle(0, 0, 800, 600);
 
         endOverlay.setFill(
@@ -446,8 +428,6 @@ public class Main extends GameApplication {
         );
 
         FXGL.getGameScene().addUINode(endOverlay);
-
-
 
         endPanel = new Rectangle(200, 95, 400, 410);
 
@@ -468,7 +448,6 @@ public class Main extends GameApplication {
 
         FXGL.getGameScene().addUINode(endPanel);
 
-
         endTitle = new Text(
                 won ? "YOU WIN!" : "GAME OVER"
         );
@@ -485,8 +464,11 @@ public class Main extends GameApplication {
         endTitle.setY(195);
 
         FXGL.getGameScene().addUINode(endTitle);
-        if(!won) soundManager.stopMusic();
- 
+
+        if (!won) {
+            soundManager.stopMusic();
+        }
+
         endSubtitle = new Text(
                 won
                         ? "MISSION COMPLETED!"
@@ -504,8 +486,6 @@ public class Main extends GameApplication {
 
         FXGL.getGameScene().addUINode(endSubtitle);
 
-
-
         scoreLabel = new Text("FINAL SCORE");
 
         scoreLabel.setFont(
@@ -520,8 +500,6 @@ public class Main extends GameApplication {
         scoreLabel.setY(305);
 
         FXGL.getGameScene().addUINode(scoreLabel);
-
-   
 
         finalScoreText = new Text(
                 String.valueOf(gameManager.getScore())
@@ -538,7 +516,26 @@ public class Main extends GameApplication {
 
         FXGL.getGameScene().addUINode(finalScoreText);
 
-   
+      
+        {
+
+            highScoreText = new Text(
+                    "HIGH SCORE: " + highScore
+            );
+
+            highScoreText.setFont(
+                    Font.font("Consolas", FontWeight.BOLD, 19)
+            );
+
+            highScoreText.setFill(
+                    Color.web("#FF4FD8")
+            );
+
+            centerText(highScoreText, 400);
+            highScoreText.setY(400);
+
+            FXGL.getGameScene().addUINode(highScoreText);
+        }
 
         backToStartButton = new Button("BACK TO MAIN MENU");
 
@@ -554,10 +551,7 @@ public class Main extends GameApplication {
         FXGL.getGameScene().addUINode(backToStartButton);
     }
 
-
-
     private void returnToStartScreen() {
-
 
         if (endOverlay != null) {
             FXGL.getGameScene().removeUINode(endOverlay);
@@ -583,16 +577,17 @@ public class Main extends GameApplication {
             FXGL.getGameScene().removeUINode(finalScoreText);
         }
 
+        if (highScoreText != null) {
+            FXGL.getGameScene().removeUINode(highScoreText);
+        }
+
         if (backToStartButton != null) {
             FXGL.getGameScene().removeUINode(backToStartButton);
         }
 
-
         if (backgroundEntity != null) {
             backgroundEntity.removeFromWorld();
         }
-
-  
 
         if (gameManager != null) {
 
@@ -603,12 +598,10 @@ public class Main extends GameApplication {
             }
         }
 
-
-
-
         if (p != null) {
             p.getEntity().removeFromWorld();
         }
+
         for (Bullet bullet : bullets) {
             bullet.remove();
         }
@@ -620,11 +613,9 @@ public class Main extends GameApplication {
         bullets.clear();
         enemyBullets.clear();
 
-
         if (gameUI != null) {
             gameUI.removeUI();
         }
-
 
         gameManager = null;
         collisionManager = null;
@@ -633,7 +624,6 @@ public class Main extends GameApplication {
         p = null;
         backgroundEntity = null;
 
-
         endOverlay = null;
         endPanel = null;
 
@@ -641,23 +631,19 @@ public class Main extends GameApplication {
         endSubtitle = null;
         scoreLabel = null;
         finalScoreText = null;
+        highScoreText = null;
 
         backToStartButton = null;
 
         startBackground = null;
         playButton = null;
 
-   
-
         shootTimer = 0;
         enemyShootTimer = 0;
         nextShotDelay = randomDelay();
 
-
         gameEnded = false;
         gameStarted = false;
-
-  
 
         showStartScreen();
     }
