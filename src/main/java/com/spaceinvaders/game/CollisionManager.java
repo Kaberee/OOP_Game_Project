@@ -6,11 +6,14 @@ import com.spaceinvaders.entities.Enemy;
 import com.spaceinvaders.entities.Player;
 
 public class CollisionManager {
+    private SoundManager soundManager;
 
     private GameManager gameManager;
 
-    public CollisionManager(GameManager gameManager) {
+    public CollisionManager(GameManager gameManager, SoundManager soundManager) {
+
         this.gameManager = gameManager;
+        this.soundManager = soundManager;
     }
 
     public boolean collides(double ax, double ay, double aw, double ah,
@@ -31,6 +34,7 @@ public class CollisionManager {
             enemy.damageIncurred(1);
             gameManager.registerEnemyHit();
             bullet.remove();
+            soundManager.playPlayerCollision();
 
             if (!enemy.alive()) {
                 gameManager.removeEnemy(enemy);
@@ -43,7 +47,6 @@ public class CollisionManager {
         return false;
     }
 
-    // Enemy collides with player
     public boolean checkCollision(Player player, Enemy enemy) {
 
         var pe = player.getEntity();
@@ -69,6 +72,7 @@ public class CollisionManager {
 
             player.damageIncurred(1);
             bullet.remove();
+            if(player.getHealth() > 0)soundManager.playEnemyCollision();
 
             return true;
         }

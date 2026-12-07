@@ -12,6 +12,7 @@ import com.spaceinvaders.entities.Bullet;
 import com.spaceinvaders.entities.Enemy;
 import com.spaceinvaders.entities.Player;
 import com.spaceinvaders.ui.GameUI;
+import com.spaceinvaders.game.SoundManager;
 
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
@@ -65,6 +66,8 @@ public class Main extends GameApplication {
 
     private Button backToStartButton;
 
+    private SoundManager soundManager;
+
     private double randomDelay() {
         return 1.4 + random.nextDouble() * 2.0;
     }
@@ -79,11 +82,14 @@ public class Main extends GameApplication {
 
     @Override
     protected void initGame() {
+        soundManager = new SoundManager();
         showStartScreen();
     }
 
 
     private void showStartScreen() {
+        soundManager.stopMusic();
+        soundManager.playStartingScreenSound();
 
         startBackground = new ImageView(
                 FXGL.getAssetLoader()
@@ -111,7 +117,7 @@ public class Main extends GameApplication {
         playButton.setLayoutX(270);
         playButton.setLayoutY(335);
 
-        playButton.setOnAction(event -> startGame());
+        playButton.setOnAction(event -> {soundManager.playStartButton(); startGame();});
 
         FXGL.getGameScene().addUINode(playButton);
     }
@@ -133,6 +139,9 @@ public class Main extends GameApplication {
         bullets.clear();
         enemyBullets.clear();
 
+        soundManager.stopMusic();
+        soundManager.playBackgroundMusic();
+
         if (startBackground != null) {
             FXGL.getGameScene().removeUINode(startBackground);
         }
@@ -142,7 +151,7 @@ public class Main extends GameApplication {
         }
 
         gameManager = new GameManager();
-        collisionManager = new CollisionManager(gameManager);
+        collisionManager = new CollisionManager(gameManager, soundManager);
 
 
 
@@ -349,7 +358,7 @@ public class Main extends GameApplication {
                 enemyIterator.remove();
 
                 if (p.getHealth() <= 0) {
-
+                    soundManager.playGameOver();
                     showEndScreen(false);
                     return;
                 }
@@ -476,7 +485,7 @@ public class Main extends GameApplication {
         endTitle.setY(195);
 
         FXGL.getGameScene().addUINode(endTitle);
-
+        if(!won) soundManager.stopMusic();
  
         endSubtitle = new Text(
                 won
@@ -593,6 +602,7 @@ public class Main extends GameApplication {
                 enemy.getEntity().removeFromWorld();
             }
         }
+
 
 
 
