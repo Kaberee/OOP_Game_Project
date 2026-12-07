@@ -537,7 +537,7 @@ public class Main extends GameApplication {
             FXGL.getGameScene().addUINode(highScoreText);
         }
 
-        backToStartButton = new Button("BACK TO MAIN MENU");
+        backToStartButton = new Button("PLAY AGAIN");
 
         styleEndButton(backToStartButton);
 
